@@ -160,14 +160,43 @@ function valid(u,pattern){try{const a=new URL(u);return a.origin==='https://docs
 const ready=valid(cfg.form,/^\/forms\//)&&valid(cfg.sheet,/^\/spreadsheets\//);
 if(ready){for(const [id,key] of [['formlink','form'],['sheetlink','sheet']]){const a=$('#'+id);a.href=cfg[key];a.hidden=false}}
 $('#linknote').textContent=ready?'아래 공용 폼과 응답 시트를 사용하세요.':'강사가 새 공용 폼 주소를 설정하면 접수 링크가 열립니다. 자료실의 학생 설문과 예제 응답는 지금 열 수 있습니다.';
+const studentCode = $('#student');
+const studentCodeKey = 'campus.student.practice-code.v1';
+const normalizeCode = value => value.trim().replace(/^\[|\]$/g, '').toUpperCase();
+const isPracticeCode = value => /^[A-Z0-9-]{1,24}$/.test(value);
+
+function initialPracticeCode() {
+  try {
+    const saved = localStorage.getItem(studentCodeKey) || '';
+    if (isPracticeCode(saved)) return saved;
+  } catch {}
+  const bytes = crypto.getRandomValues(new Uint8Array(4));
+  return 'T-' + Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('').toUpperCase();
+}
+
+studentCode.value = initialPracticeCode();
+
 function prompts(){
- const no=$('#student').value.trim()||'T07',url=ready?cfg.sheet+' 의 학생 설문 · 응답대장 탭':'[공용 시트]',sh=$('#mySheet').value.trim()||'[내 시트]',doc=$('#myDoc').value.trim()||'[내 양식]';
- $('#q1').value='Google Drive에서 '+url+' 시트의 12번 응답에 ['+no.replace(/[\[\]]/g,'')+']가 있는 최신 행을 찾아 1번 프로그램과 10~12번 학생 의견을 인용하세요. 담당자가 확인할 사실을 별도로 적으세요.';
+ const no=normalizeCode(studentCode.value),url=ready?cfg.sheet+' 의 학생 설문 · 응답대장 탭':'[공용 시트]',sh=$('#mySheet').value.trim()||'[내 시트]',doc=$('#myDoc').value.trim()||'[내 양식]';
+ const validCode = isPracticeCode(no);
+ const tag = validCode ? '[' + no + ']' : '';
+ $('#form-code').textContent = tag;
+ $('[data-copy="form-code"]').disabled = !validCode;
+ $('[data-copy="q1"]').disabled = !validCode;
+ $('#q1').value = validCode
+   ? 'Google Drive에서 ' + url + '의 12번 응답에 ' + tag + '가 있는 최신 행을 찾아 1번 프로그램과 10~12번 학생 의견을 인용하세요. 담당자가 확인할 사실을 별도로 적으세요. 해당 코드가 없으면 0건이라고 알려 주세요.'
+   : '설문 12번에 적은 실습 코드를 위 입력칸에 넣으세요.';
+ if (validCode) {
+   try { localStorage.setItem(studentCodeKey, no); } catch {}
+ }
  $('#qa').value='Google Drive로 '+url+'에서 마지막 답변에 [D01]~[D60]가 있는 가상 응답만 사용하세요. 7번의 정규수업 시간 충돌 응답을 찾고 11·12번을 함께 읽어 학생 원문과 담당자 개선안을 구분하세요. 표본 수를 명시하세요.';
- $('#q2').value='Google Drive로 '+sh+'의 학생응답과 조치대장을 읽고 '+doc+'의 사본에 개선 검토보고를 작성하세요. 응답과 조치의 건수를 구분하고 학생이 실제로 말한 내용과 담당자의 판단을 구분하세요. 근거 코드와 미결 담당 부서를 표기하세요.';
- $('#qb').value='같은 문서를 갱신하세요. '+sh+'의 학생응답 60건과 조치대장 4건을 따로 집계하고, 반영 완료를 제외한 조치와 담당 부서를 표시하세요.';
+ $('#q2').value = 'Google Drive로 ' + sh + '의 학생응답과 조치대장을 읽고 ' + doc
+   + ' 양식의 사본에 다음 학기 운영 개선 검토보고를 작성해 주세요. 학생 응답, 선별 조치, 진행 대상을 구분해 집계하고 미결 조치별 근거 코드·담당 부서·상태를 표로 적어 주세요. 학생 원문과 담당자 판단을 구분해 주세요. 문서 작성이 지원되면 만든 문서의 URL을 알려 주고, 지원되지 않으면 양식에 붙여 넣을 초안을 보여 주세요.';
+ const report = $('#reportDoc').value.trim() || '[2단계에서 작성한 검토보고 문서]';
+ $('#qb').value = 'Google Drive에서 ' + sh + '의 최신 조치대장을 읽고 ' + report
+   + '의 집계와 미결 조치 표를 갱신해 주세요. 학생 응답, 선별 조치, 진행 대상을 구분하고 반영 완료인 행을 미결 표에서 제외해 주세요. 직접 편집이 지원되지 않으면 교체할 집계 문장과 표를 보여 주세요.';
  $('#qc').value='5분 뒤 학생 의견 미결 조치를 확인하라고 한 번 알려 주세요.';
 }
-['student','mySheet','myDoc'].forEach(k=>$('#'+k).addEventListener('input',prompts));prompts();$('#code').textContent=DATA.gs;
+['student','mySheet','myDoc','reportDoc'].forEach(k=>$('#'+k).addEventListener('input',prompts));prompts();$('#code').textContent=DATA.gs;
 function filter(){const q=$('#search').value.trim().toLowerCase();const rows=DATA.cases.filter(r=>r.join(' ').toLowerCase().includes(q));const t=$('tbody');t.replaceChildren();for(const r of rows){const tr=t.insertRow();for(const s of r)tr.insertCell().textContent=s}$('#count').textContent=rows.length+'건 / '+DATA.cases.length+'건'}$('#search').oninput=filter;filter();
 

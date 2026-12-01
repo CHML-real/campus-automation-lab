@@ -160,3 +160,10 @@ th{position:sticky;top:0;background:var(--rail)}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+.guide-steps { padding-inline-start: 1.7rem; margin: 14px 0 20px }
+.guide-steps li { padding-inline-start: .35rem; margin-block: .55rem }
+.guide-steps li::marker { color: var(--red); font-weight: 800 }
+.guide-check { background: #e6ecdf; padding: 12px 15px; margin-block: 18px 12px; border-inline-start: 3px solid #436953 }
+.guide-check p { margin: 4px 0 0 }
+.help summary { color: #554331 }
