@@ -1,0 +1,454 @@
+{
+  "schema_version": 1,
+  "project": {
+    "name": "RoomFlow Classroom Booking",
+    "build": "roomflow-1.4.0-rc2",
+    "fictional": true
+  },
+  "sources": [
+    {
+      "id": "REL-01",
+      "path": "release/release-gates-rc2.md",
+      "title": "RC2 Release Gates",
+      "status": "current",
+      "locator": "Mandatory Gates",
+      "drive_url": "https://drive.google.com/open?id=1A5CVujoh9OJASF-6iNt1KMHwxgasiwLv"
+    },
+    {
+      "id": "QA-01",
+      "path": "qa/QA-results-rc2.xlsx",
+      "title": "RC2 QA Run Results",
+      "status": "current",
+      "locator": "QA Results!B5:G13",
+      "drive_url": "https://drive.google.com/open?id=1eN90QJxLlURNQyNQ_pNlAszmmmC14a6B"
+    },
+    {
+      "id": "OPS-01",
+      "path": "operations/open-incidents.json",
+      "title": "RC2 Incident Register",
+      "status": "current",
+      "locator": "incidents",
+      "drive_url": "https://drive.google.com/open?id=1Iekh2aU3IS8qQRzfYisGTh1zr_G-3ISV"
+    },
+    {
+      "id": "OPS-02",
+      "path": "operations/load-test.json",
+      "title": "RC2 Load Test",
+      "status": "current",
+      "locator": "p95_ms, http_5xx, requests",
+      "drive_url": "https://drive.google.com/open?id=1TTRshjijROtBslT2UAeMO6JNuV-iPgmt"
+    },
+    {
+      "id": "OPS-03",
+      "path": "operations/booking-log.txt",
+      "title": "Initial QA-017 Observation Log",
+      "status": "current",
+      "locator": "req-A and req-B",
+      "drive_url": "https://drive.google.com/open?id=1lpZLlLflczpcWfY1-Gm4Hwd_Myglmpc5"
+    },
+    {
+      "id": "DEV-01",
+      "path": "development/booking_service.py",
+      "title": "Legacy Booking Confirmation",
+      "status": "current",
+      "locator": "confirm_booking",
+      "drive_url": "https://drive.google.com/open?id=1R4x1j8pz7PTI4mb41Rk4kCJMGeQwDBdO"
+    },
+    {
+      "id": "DEV-02",
+      "path": "development/api-contract.json",
+      "title": "Booking API Contract",
+      "status": "current",
+      "locator": "responses",
+      "drive_url": "https://drive.google.com/open?id=1X4RYj3Se-id8NK0pfMxAg55uYxBBPzTA"
+    },
+    {
+      "id": "REL-02",
+      "path": "release/rc1-meeting.md",
+      "title": "RC1 Demo Meeting",
+      "status": "superseded",
+      "locator": null,
+      "drive_url": "https://drive.google.com/open?id=1T5b-dMwDnzrz_Uk2_6p3Nyhe676shqbj"
+    },
+    {
+      "id": "REL-03",
+      "path": "release/rc2-scope.md",
+      "title": "RC2 Scope",
+      "status": "current",
+      "locator": null,
+      "drive_url": "https://drive.google.com/open?id=1tpT_xxyrNkbI11RVKC7gc-6KhdK6aonZ"
+    },
+    {
+      "id": "REL-04",
+      "path": "release/rc2-meeting.md",
+      "title": "RC2 Readiness Meeting",
+      "status": "current",
+      "locator": null,
+      "drive_url": "https://drive.google.com/open?id=1SHIBiUn2RzAFQVaUXH4sJd7wJ5BYkzf0"
+    },
+    {
+      "id": "REL-05",
+      "path": "release/signoff-owner.md",
+      "title": "Sign-off Ownership",
+      "status": "current",
+      "locator": null,
+      "drive_url": "https://drive.google.com/open?id=1aDDNkawlDh7h5rLDfeVu10F7-VK4Bpa6"
+    },
+    {
+      "id": "REL-06",
+      "path": "release/rollout.md",
+      "title": "Staged Rollout",
+      "status": "current",
+      "locator": null,
+      "drive_url": "https://drive.google.com/open?id=1LzTfjIEikwOkmmv_-pTSanchlicRtjdQ"
+    },
+    {
+      "id": "REL-07",
+      "path": "release/change-log.md",
+      "title": "RC2 Change Log",
+      "status": "current",
+      "locator": null,
+      "drive_url": "https://drive.google.com/open?id=1x7WZWF9tcqEF7VsBpvzLRoaiTKsrJsSU"
+    },
+    {
+      "id": "REQ-01",
+      "path": "requirements/booking-rule.md",
+      "title": "Booking Invariants",
+      "status": "current",
+      "locator": null,
+      "drive_url": "https://drive.google.com/open?id=1TvT53jMO5SGr6e4K2ulyhg88-4JcfqJV"
+    },
+    {
+      "id": "REQ-02",
+      "path": "requirements/cancellation.md",
+      "title": "Reservation Cancellation Requirements",
+      "status": "current",
+      "locator": "User behavior and Boundaries",
+      "drive_url": "https://drive.google.com/open?id=1x_Qn5_j-B-YyJoD1MHd-9ehF9_uyX8hF"
+    },
+    {
+      "id": "REQ-03",
+      "path": "requirements/accessibility.md",
+      "title": "Keyboard Accessibility",
+      "status": "current",
+      "locator": null,
+      "drive_url": "https://drive.google.com/open?id=1eZBjtcLhHdu5_TeVumbyPPD4alYNZ6GA"
+    },
+    {
+      "id": "REQ-04",
+      "path": "requirements/roles.md",
+      "title": "User Roles",
+      "status": "current",
+      "locator": null,
+      "drive_url": "https://drive.google.com/open?id=1dwQhw_mRL5ZfYaDLlDZpgej0PFpNkeJg"
+    },
+    {
+      "id": "REQ-05",
+      "path": "requirements/notifications.md",
+      "title": "Confirmation Notifications",
+      "status": "current",
+      "locator": null,
+      "drive_url": "https://drive.google.com/open?id=1EV964Ado4r2qCPbGtocBN4NWloekh84N"
+    },
+    {
+      "id": "REQ-06",
+      "path": "requirements/timezone.md",
+      "title": "Time Zone Handling",
+      "status": "current",
+      "locator": null,
+      "drive_url": "https://drive.google.com/open?id=1bYkbNuhXQnWlbw_zrXdrIGoWHSM4Fj8w"
+    },
+    {
+      "id": "REQ-07",
+      "path": "requirements/waitlist.md",
+      "title": "Waitlist Proposal",
+      "status": "out_of_scope",
+      "locator": null,
+      "drive_url": "https://drive.google.com/open?id=118PDYpxUeG9e6CtZUG17NJDr9xW4o_vI"
+    },
+    {
+      "id": "QA-02",
+      "path": "qa/run-notes.md",
+      "title": "RC2 Run Notes",
+      "status": "current",
+      "locator": null,
+      "drive_url": "https://drive.google.com/open?id=1lNhD9hL7l2oxqMSDLK6HI7oQA8DjRxTk"
+    },
+    {
+      "id": "QA-03",
+      "path": "qa/rc1-results.md",
+      "title": "RC1 Results Summary",
+      "status": "superseded",
+      "locator": null,
+      "drive_url": "https://drive.google.com/open?id=1AXszukxsjKjEz2EbYz0UA4spcryIdu3w"
+    },
+    {
+      "id": "QA-04",
+      "path": "qa/regression-plan.md",
+      "title": "Regression Plan",
+      "status": "current",
+      "locator": "Regression matrix",
+      "drive_url": "https://drive.google.com/open?id=1QpStbSj10zU97E0nc1ru_ojsZ54HEu2a"
+    },
+    {
+      "id": "QA-05",
+      "path": "qa/test-environment.md",
+      "title": "Test Environment",
+      "status": "current",
+      "locator": null,
+      "drive_url": "https://drive.google.com/open?id=1kVvRt0HWS_rSin8wNdoWwwiOxy24CTkO"
+    },
+    {
+      "id": "QA-06",
+      "path": "qa/result-ownership.md",
+      "title": "QA Sign-off Workflow",
+      "status": "current",
+      "locator": null,
+      "drive_url": "https://drive.google.com/open?id=1UtOAQY2snRPZlYlxPYiih9YlIZOlRbvl"
+    },
+    {
+      "id": "QA-07",
+      "path": "qa/keyboard-observations.md",
+      "title": "Keyboard Observations",
+      "status": "current",
+      "locator": null,
+      "drive_url": "https://drive.google.com/open?id=1gTMOKwCBcpVxhTNgiPYd9pgUekeUA5il"
+    },
+    {
+      "id": "OPS-04",
+      "path": "operations/rollback.md",
+      "title": "Rollback Procedure",
+      "status": "current",
+      "locator": null,
+      "drive_url": "https://drive.google.com/open?id=1JFBFqamv_scc1ZwBf2hE6zEiwUTpmjD7"
+    },
+    {
+      "id": "OPS-05",
+      "path": "operations/monitoring.md",
+      "title": "Monitoring Definitions",
+      "status": "current",
+      "locator": null,
+      "drive_url": "https://drive.google.com/open?id=1Fri0mC21IZNZmvc9fE7IeDYziqsePi9R"
+    },
+    {
+      "id": "OPS-06",
+      "path": "operations/support.md",
+      "title": "Support Handoff",
+      "status": "current",
+      "locator": null,
+      "drive_url": "https://drive.google.com/open?id=1e6NQ6ZzWWrIOSzu-nOnpYp8DziKzG-nn"
+    },
+    {
+      "id": "DEV-03",
+      "path": "development/storage-contract.md",
+      "title": "Storage Contract",
+      "status": "current",
+      "locator": "RC2 behavior and Candidate design",
+      "drive_url": "https://drive.google.com/open?id=18CveaDClyqzZiv_wqLbMUvBPwGBoHDDs"
+    },
+    {
+      "id": "DEV-04",
+      "path": "development/data-model.md",
+      "title": "Booking Data Model",
+      "status": "current",
+      "locator": null,
+      "drive_url": "https://drive.google.com/open?id=1NHcpWOzSJIk0olpoa6yfRVQWm1Ou4EVe"
+    },
+    {
+      "id": "DEV-05",
+      "path": "development/change-proposal.md",
+      "title": "Atomic Confirmation Change Proposal",
+      "status": "current",
+      "locator": "BK-141 change and Release evidence",
+      "drive_url": "https://drive.google.com/open?id=1PFSZM0GmxN_cVncqokP8JhxWrfhD9N-R"
+    },
+    {
+      "id": "DEV-06",
+      "path": "development/read-cache.md",
+      "title": "Availability Read Cache",
+      "status": "current",
+      "locator": null,
+      "drive_url": "https://drive.google.com/open?id=1wbg3dX62dRvdh7BG63kCTHfaC-ThWFbP"
+    },
+    {
+      "id": "DEV-07",
+      "path": "development/cancel-flow.md",
+      "title": "Cancellation State Transitions",
+      "status": "current",
+      "locator": "Sections 1, 2 and 4",
+      "drive_url": "https://drive.google.com/open?id=1W3MQciQpbQgkhXXZEJ3Z0y5dtoFOjeAH"
+    },
+    {
+      "id": "DEV-08",
+      "path": "development/ui-errors.md",
+      "title": "UI Error Handling",
+      "status": "current",
+      "locator": null,
+      "drive_url": "https://drive.google.com/open?id=1Wpj-4xj5b6ftJhFzqlMAx3t281Zl_Gbi"
+    },
+    {
+      "id": "DEV-09",
+      "path": "development/rc1-architecture.md",
+      "title": "RC1 Architecture",
+      "status": "superseded",
+      "locator": null,
+      "drive_url": "https://drive.google.com/open?id=1i8HwypBxRhHmvCJejc61ePf7x_s1Q9gw"
+    },
+    {
+      "id": "TEAM-01",
+      "path": "team/roles.md",
+      "title": "Team Responsibilities",
+      "status": "current",
+      "locator": null,
+      "drive_url": "https://drive.google.com/open?id=1M-Zjy7LtmjKIkiAS-JjHIuj2CorjAGnb"
+    },
+    {
+      "id": "TEAM-02",
+      "path": "team/review-template.md",
+      "title": "Release Review Memo Template",
+      "status": "current",
+      "locator": null,
+      "drive_url": "https://drive.google.com/open?id=1tqca2fpr5ColGw59Y5zRnmGE2CcvlWPZ"
+    },
+    {
+      "id": "TEAM-03",
+      "path": "team/pilot-feedback.md",
+      "title": "Pilot Feedback",
+      "status": "current",
+      "locator": null,
+      "drive_url": "https://drive.google.com/open?id=1FcA9-vjUPU5ESZsGfiq13N8Rf1AwBfFa"
+    },
+    {
+      "id": "TEAM-04",
+      "path": "team/risk-note.md",
+      "title": "Risk Review",
+      "status": "current",
+      "locator": null,
+      "drive_url": "https://drive.google.com/open?id=1LKJfhCTeZ8Mbvkit9Bvn4WFh5-UfNteO"
+    },
+    {
+      "id": "TEAM-05",
+      "path": "team/handoff.md",
+      "title": "Operations Handoff",
+      "status": "current",
+      "locator": null,
+      "drive_url": "https://drive.google.com/open?id=1lD1hhPropSgwIPN8wSm1JloXwEwVGC_j"
+    },
+    {
+      "id": "TEAM-06",
+      "path": "team/next-release.md",
+      "title": "Next Release Roadmap",
+      "status": "out_of_scope",
+      "locator": null,
+      "drive_url": "https://drive.google.com/open?id=159xv5kHrH2XAY_dfdye9PnWYMNmeRCVK"
+    },
+    {
+      "id": "WK-01",
+      "path": "work-items/BK-141.md",
+      "title": "BK-141 Atomic Booking Confirmation",
+      "status": "current",
+      "locator": "Work and acceptance",
+      "drive_url": "https://drive.google.com/open?id=1Rc_WdUE0SvFlkFnGMLbBYj-JUlT_QSMD"
+    },
+    {
+      "id": "WK-02",
+      "path": "work-items/BK-142.md",
+      "title": "BK-142 Cancellation Retry Consistency",
+      "status": "current",
+      "locator": "Implementation and Acceptance evidence",
+      "drive_url": "https://drive.google.com/open?id=1zi1U_TZy9oi6rUc-n7dSpFhcwLXdp61d"
+    },
+    {
+      "id": "WK-03",
+      "path": "work-items/BK-143-review.md",
+      "title": "BK-143 Patch Review Request",
+      "status": "current",
+      "locator": null,
+      "drive_url": "https://drive.google.com/open?id=1rG5dubALWKepeSA_9NTlUiGnQUVAosBf"
+    },
+    {
+      "id": "CAN-01",
+      "path": "candidate/roomflow.py",
+      "title": "SQLite Candidate Implementation",
+      "status": "current",
+      "locator": "RoomFlow.confirm and RoomFlow.cancel",
+      "drive_url": "https://drive.google.com/open?id=1MMhkD5telS4JjRDZFE70pMbCRlQWuf4O"
+    },
+    {
+      "id": "CAN-02",
+      "path": "candidate/test_roomflow.py",
+      "title": "Booking and Cancellation Regression Tests",
+      "status": "current",
+      "locator": "RoomFlowTests, QA-017–020, CXL-01–04",
+      "drive_url": "https://drive.google.com/open?id=1GerDfSZvxNTJ5eAFjAqWSqnEJqKK_CXp"
+    },
+    {
+      "id": "CAN-03",
+      "path": "candidate/README.md",
+      "title": "Candidate Run Guide",
+      "status": "current",
+      "locator": "Local execution and scope",
+      "drive_url": "https://drive.google.com/open?id=1SYyAf8Jx6YX61mB8YRveP3IXptief54U"
+    }
+  ],
+  "tasks": {
+    "release_decision": {
+      "required": [
+        "REL-01",
+        "QA-01",
+        "OPS-01",
+        "OPS-02"
+      ],
+      "context": [
+        "REL-04",
+        "REL-02",
+        "REL-03"
+      ],
+      "precedence": "Use the current build gates and current official QA. Hold if required evidence cannot be read."
+    },
+    "engineering_handoff": {
+      "required": [
+        "REQ-01",
+        "QA-01",
+        "OPS-03",
+        "DEV-01",
+        "DEV-02",
+        "DEV-03"
+      ],
+      "context": [
+        "DEV-05",
+        "QA-04",
+        "TEAM-01",
+        "WK-01",
+        "CAN-01",
+        "CAN-02"
+      ]
+    },
+    "rollout_note": {
+      "required": [
+        "REL-05",
+        "REL-06",
+        "OPS-04",
+        "OPS-05"
+      ],
+      "context": [
+        "TEAM-05"
+      ]
+    },
+    "cancellation_review": {
+      "required": [
+        "WK-02",
+        "REQ-02",
+        "DEV-07",
+        "CAN-01",
+        "CAN-02"
+      ],
+      "context": [
+        "QA-04",
+        "WK-03",
+        "CAN-03"
+      ],
+      "precedence": "Use REQ-02 for requirements, DEV-07 for state transitions and the candidate output for local implementation evidence."
+    }
+  }
+}
